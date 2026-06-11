@@ -7,7 +7,10 @@
             <h4 class="text-xl font-semibold">Motoristas</h4>
         </div>
 
+        <x-filtros />
+
         <x-tabela :drivers="$drivers" />
+
     </div>
 </div>
 @endsection

@@ -17,5 +17,8 @@
         "postcss": "^8.5.15",
         "tailwindcss": "^3.4.19",
         "webpack": "^5.70.0"
+    },
+    "dependencies": {
+        "flatpickr": "^4.6.13"
     }
 }
