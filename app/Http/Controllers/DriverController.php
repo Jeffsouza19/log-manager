@@ -3,11 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\DriverRequest;
+use App\Http\Resources\DriverResource;
+use App\Services\DriverService;
 
 class DriverController extends Controller
 {
+
+    protected $driverService;
+
+    public function __construct(DriverService $driverService)
+    {
+        $this->driverService = $driverService;
+    }
+
     public function index()
     {
+        $drivers = $this->driverService->getAllDrivers();
+
+        return view('drivers', compact('drivers'));
 
     }
 

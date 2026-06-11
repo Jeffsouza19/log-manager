@@ -11,7 +11,7 @@ return new class extends Migration {
             $table->id();
             $table->string('code');
             $table->string('address');
-            $table->timestamp('delivered_at');
+            $table->timestamp('delivered_at')->nullable();
             $table->foreignId('driver_id')->constrained('drivers');
             $table->timestamps();
         });

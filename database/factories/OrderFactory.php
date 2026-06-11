@@ -16,11 +16,11 @@ class OrderFactory extends Factory
         return [
             'code' => $this->faker->word(),
             'address' => $this->faker->address(),
-            'delivered_at' => Carbon::now(),
+            'delivered_at' => $this->faker->optional()->dateTimeBetween('-1 month', 'now'),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
 
-            'driver_id' => Driver::factory(),
+            'driver_id' => Driver::inRandomOrder()->first()->id ?? Driver::factory(),
         ];
     }
 }
