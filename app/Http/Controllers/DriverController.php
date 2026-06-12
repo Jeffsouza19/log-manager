@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\DriverRequest;
 use App\Http\Resources\DriverResource;
+use App\Models\Driver;
 use App\Services\DriverService;
 
 class DriverController extends Controller
@@ -22,6 +23,14 @@ class DriverController extends Controller
         $drivers = $this->driverService->getAllDrivers($filters);
 
         return view('drivers', compact('drivers'));
+    }
+
+    public function orders(Driver $driver)
+    {
+        $filters = request()->only(['date_range']);
+        $orders = $this->driverService->getDriverOrders($driver, $filters);
+
+        return response()->json($orders);
     }
 
     public function create()

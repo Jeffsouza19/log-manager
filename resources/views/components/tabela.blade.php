@@ -18,7 +18,7 @@
                 <tr class="bg-{{ $driver->color }}">
                     <td colspan="5" class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" style="width: 50%">{{ $driver->name }}</td>
                     <td colspan="3" class=" whitespace-nowrap text-center text-sm text-blue-600 underline">
-                        <span class="cursor-pointer px-6">{{ $driver->orders_count }}</span>
+                        <span class="cursor-pointer px-6" onclick="openOrdersModal({{ $driver->id }}, `{{ $driver->name }}`)">{{ $driver->orders_count }}</span>
                     </td>
                     <td colspan="3" class=" whitespace-nowrap text-center text-sm text-blue-600 underline">
                         <span class="cursor-pointer px-6">{{ $driver->delivered_orders_count }}</span>

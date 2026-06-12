@@ -9,10 +9,10 @@ class OrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'code' => ['required'],
-            'address' => ['required'],
-            'delivered_at' => ['required', 'date'],
-            'driver_id' => ['required', 'exists:drivers'],
+            'code' => ['sometimes', 'required'],
+            'address' => ['sometimes', 'required'],
+            'delivered_at' => ['sometimes', 'nullable', 'date'],
+            'driver_id' => ['sometimes', 'required', 'exists:drivers,id'],
         ];
     }
 

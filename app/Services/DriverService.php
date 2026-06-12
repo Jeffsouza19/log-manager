@@ -54,6 +54,15 @@ class DriverService
             });
     }
 
+    public function getDriverOrders(Driver $driver, array $filters = [])
+    {
+        $query = $driver->orders();
+
+        $this->applyDateFilter($query, $filters, 'created_at');
+
+        return $query->paginate(request('per_page', 10))->appends($filters);
+    }
+
     /**
      * @param $query
      * @param array $filters
