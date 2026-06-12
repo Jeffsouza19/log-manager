@@ -1,4 +1,4 @@
-<div class="bg-white rounded-md mb-6 p-5 shadow-sm">
+<form action="{{ route('drivers.index') }}" method="GET" id="filter-form" class="bg-white rounded-md mb-6 p-5 shadow-sm">
     <div class="mb-4">
         <span class="font-bold text-[22px] text-gray-800">Filtros</span>
     </div>
@@ -13,6 +13,8 @@
                 <input
                     type="text"
                     id="date_range"
+                    name="date_range"
+                    value="{{ request('date_range') }}"
                     placeholder="Selecione o período..."
                     readonly
                     class="appearance-none w-full bg-white border border-gray-200 rounded-lg px-4 py-2 text-sm text-gray-600 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
@@ -27,11 +29,11 @@
         <div class="flex flex-col gap-1 w-full max-w-[280px]">
             <label class="text-xs font-medium text-gray-400">Status</label>
             <div class="relative">
-                <select class="appearance-none w-full bg-white border border-gray-200 rounded-lg px-4 py-2 text-sm text-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer">
-                    <option value="" selected disabled>Selecionar status...</option>
-                    <option value="success">Concluído</option>
-                    <option value="warning">Próximo de terminar</option>
-                    <option value="danger">Em Alerta</option>
+                <select name="status" onchange="this.form.submit()" class="appearance-none w-full bg-white border border-gray-200 rounded-lg px-4 py-2 text-sm text-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer">
+                    <option value="" {{ !request('status') ? 'selected' : '' }} disabled>Selecionar status...</option>
+                    <option value="success" {{ request('status') == 'success' ? 'selected' : '' }}>Concluído</option>
+                    <option value="warning" {{ request('status') == 'warning' ? 'selected' : '' }}>Próximo de terminar</option>
+                    <option value="danger" {{ request('status') == 'danger' ? 'selected' : '' }}>Em Alerta</option>
                     <option value="">Todos</option>
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
@@ -40,7 +42,7 @@
             </div>
         </div>
     </div>
-</div>
+</form>
 
 @once
     @push('scripts')
@@ -51,6 +53,7 @@
                 flatpickr("#date_range", {
                     mode: "range",
                     dateFormat: "d/m/Y",
+                    conjunction: " - ",
                     locale: "pt",
                     showMonths: 1,
                     onReady: function(selectedDates, dateStr, instance) {
@@ -63,13 +66,18 @@
 
                         footer.querySelector(".btn-flatpickr-cancel").addEventListener("click", () => {
                             instance.clear();
+                            document.getElementById('filter-form').submit();
                         });
 
                         footer.querySelector(".btn-flatpickr-apply").addEventListener("click", () => {
                             instance.close();
+                            document.getElementById('filter-form').submit();
                         });
 
                         instance.calendarContainer.appendChild(footer);
+                    },
+                    onClose: function() {
+                        document.getElementById('filter-form').submit();
                     }
                 });
             });

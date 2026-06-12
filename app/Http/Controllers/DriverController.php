@@ -18,10 +18,10 @@ class DriverController extends Controller
 
     public function index()
     {
-        $drivers = $this->driverService->getAllDrivers();
+        $filters = request()->only(['status', 'date_range']);
+        $drivers = $this->driverService->getAllDrivers($filters);
 
         return view('drivers', compact('drivers'));
-
     }
 
     public function create()
