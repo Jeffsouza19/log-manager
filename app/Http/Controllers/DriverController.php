@@ -27,7 +27,7 @@ class DriverController extends Controller
 
     public function orders(Driver $driver)
     {
-        $filters = request()->only(['date_range']);
+        $filters = request()->only(['date_range', 'status']);
         $orders = $this->driverService->getDriverOrders($driver, $filters);
 
         return view('partials.orders_table', compact('orders', 'driver'));

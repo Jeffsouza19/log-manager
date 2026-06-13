@@ -21,7 +21,7 @@
                         <span class="cursor-pointer px-6" onclick="openOrdersModal({{ $driver->id }}, `{{ $driver->name }}`)">{{ $driver->orders_count }}</span>
                     </td>
                     <td colspan="3" class=" whitespace-nowrap text-center text-sm text-blue-600 underline">
-                        <span class="cursor-pointer px-6">{{ $driver->delivered_orders_count }}</span>
+                        <span class="cursor-pointer px-6" onclick="openOrdersModal({{ $driver->id }}, `{{ $driver->name }}`, 'delivered')">{{ $driver->delivered_orders_count }}</span>
                     </td>
                 </tr>
             @empty

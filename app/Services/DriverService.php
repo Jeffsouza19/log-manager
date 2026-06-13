@@ -58,6 +58,10 @@ class DriverService
     {
         $query = $driver->orders();
 
+        if (isset($filters['status']) && $filters['status'] === 'delivered') {
+            $query->whereNotNull('delivered_at');
+        }
+
         $this->applyDateFilter($query, $filters, 'created_at');
 
         return $query->paginate(request('per_page', 10))->appends($filters);

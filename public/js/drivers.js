@@ -9,24 +9,32 @@ function toggleActionButtons() {
     }
 }
 
-function openOrdersModal(driverId, driverName) {
+function openOrdersModal(driverId, driverName, status = null) {
     const modal = document.getElementById('orders-modal');
     modal.classList.remove('hidden');
-    
+
+    const modalTitle = document.getElementById('orders-modal-title');
+    if (modalTitle) {
+        modalTitle.innerText = status === 'delivered' ? 'Entregas' : 'Pedidos';
+    }
+
     const container = document.getElementById('orders-container');
     container.innerHTML = '<div class="text-center py-8 text-gray-500 animate-pulse">Carregando pedidos...</div>';
-    
+
     const urlParams = new URLSearchParams();
     urlParams.set('page', 1);
     urlParams.set('per_page', 10);
+    if (status) {
+        urlParams.set('status', status);
+    }
     const url = `/drivers/${driverId}/orders?${urlParams.toString()}`;
-    
+
     fetchOrders(url);
 }
 
 function fetchOrders(url) {
     const container = document.getElementById('orders-container');
-    
+
     fetch(url)
         .then(response => response.text())
         .then(html => {
@@ -55,7 +63,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     modal.addEventListener('change', function(e) {
         const container = document.getElementById('orders-container');
-        if (e.target.matches('select') && container.contains(e.target)) {
+        // Ignorar o select de status, que já tem seu próprio onchange handler
+        if (e.target.matches('select') && container.contains(e.target) && !e.target.hasAttribute('onchange')) {
             const value = e.target.value;
             const url = new URL(container.dataset.url, window.location.origin);
             url.searchParams.set('per_page', value);
@@ -125,7 +134,7 @@ function saveAllEdits() {
             const originalText = btn.innerText;
             btn.innerText = 'Salvando...';
             btn.disabled = true;
-            
+
             Promise.all(promises)
             .then(() => {
                 // Concluído
@@ -166,5 +175,83 @@ function cancelEditAddress(orderId) {
             </button>
         `;
         toggleActionButtons();
+    }
+}
+
+window.hasStatusChanges = false;
+
+function updateOrderStatus(orderId, status) {
+    // Obter data no timezone local formatada como YYYY-MM-DD HH:mm:ss
+    const now = new Date();
+    const pad = (n) => n.toString().padStart(2, '0');
+    const deliveredAt = status === 'Entregue' 
+        ? `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`
+        : null;
+    
+    fetch(`/orders/${orderId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+        },
+        body: JSON.stringify({ delivered_at: deliveredAt })
+    })
+    .then(response => {
+        if(response.ok) {
+            window.hasStatusChanges = true;
+        } else {
+            alert('Erro ao atualizar o status do pedido.');
+        }
+    })
+    .catch(error => {
+        console.error('Error updating status:', error);
+        alert('Erro ao atualizar o status do pedido.');
+    });
+}
+
+function closeModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+        modal.classList.add('hidden');
+    }
+    if (id === 'orders-modal' && window.hasStatusChanges) {
+        window.location.reload();
+    }
+}
+
+function toggleDropdown(orderId) {
+    const menu = document.getElementById(`status-menu-${orderId}`);
+    document.querySelectorAll('[id^="status-menu-"]').forEach(el => {
+        if (el.id !== `status-menu-${orderId}`) el.classList.add('hidden');
+    });
+    menu.classList.toggle('hidden');
+}
+
+document.addEventListener('click', function(event) {
+    const isDropdownButton = event.target.closest('[onclick^="toggleDropdown"]');
+    if (!isDropdownButton) {
+        document.querySelectorAll('[id^="status-menu-"]').forEach(el => {
+            el.classList.add('hidden');
+        });
+    }
+});
+
+function selectStatus(orderId, status) {
+    document.getElementById(`status-menu-${orderId}`).classList.add('hidden');
+    const label = document.getElementById(`status-label-${orderId}`);
+    
+    if (label.innerText !== status) {
+        label.innerText = status;
+        updateOrderStatus(orderId, status);
+        
+        const menu = document.getElementById(`status-menu-${orderId}`);
+        const buttons = menu.querySelectorAll('button');
+        buttons.forEach(btn => {
+            if (btn.innerText.trim() === status) {
+                btn.className = 'block w-full text-left px-4 py-2 text-sm hover:bg-blue-800 hover:text-white bg-blue-800 text-white';
+            } else {
+                btn.className = 'block w-full text-left px-4 py-2 text-sm hover:bg-blue-800 hover:text-white text-gray-700';
+            }
+        });
     }
 }
