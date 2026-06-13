@@ -30,7 +30,7 @@ class DriverController extends Controller
         $filters = request()->only(['date_range']);
         $orders = $this->driverService->getDriverOrders($driver, $filters);
 
-        return response()->json($orders);
+        return view('partials.orders_table', compact('orders', 'driver'));
     }
 
     public function create()

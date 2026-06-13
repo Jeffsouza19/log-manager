@@ -6,7 +6,7 @@
             </span>
             <div class="relative inline-block text-left">
                 <select
-                    onchange="changePerPage(this.value)"
+                    @if(empty($ajaxTarget)) onchange="changePerPage(this.value)" @endif
                     class="block w-full py-1 pl-3 pr-8 text-sm text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                 >
                     @foreach([5, 10, 20] as $perPage)
