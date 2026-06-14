@@ -2,7 +2,7 @@
     @include('components.paginate', ['paginator' => $orders, 'ajaxTarget' => true])
 </div>
 
-<div class="overflow-x-auto">
+<div>
     <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-gray-50">
             <tr>
