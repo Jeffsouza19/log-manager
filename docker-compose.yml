@@ -1,5 +1,5 @@
 services:
-    laravel.test:
+    laravel.app:
         build:
             context: ./docker/7.4
             dockerfile: Dockerfile

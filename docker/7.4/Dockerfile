@@ -8,6 +8,7 @@ WORKDIR /var/www/html
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=UTC
+ARG NODE_VERSION=20
 
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone \
     && apt-get update \
@@ -27,11 +28,22 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
+RUN mkdir -p /tmp/nodejs \
+    && curl -fsSL https://deb.nodesource.com/setup_$NODE_VERSION.x -o /tmp/nodejs/setup.sh \
+    && chmod +x /tmp/nodejs/setup.sh \
+    && /tmp/nodejs/setup.sh \
+    && rm -rf /tmp/nodejs/setup.sh \
+    && apt-get install -y nodejs \
+    && npm install -g npm \
+    && apt-get -y autoremove \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+
 RUN update-alternatives --set php /usr/bin/php7.4 \
     && setcap "cap_net_bind_service=+ep" /usr/bin/php7.4
 
-RUN groupadd --force -g $WWWGROUP sail \
-    && useradd -ms /bin/bash --no-user-group -g $WWWGROUP -u 1337 sail
+RUN groupadd --force -g $WWWGROUP sail 2>/dev/null || true \
+    && useradd -ms /bin/bash --no-user-group -g $WWWGROUP -u $WWWGROUP sail 2>/dev/null || true
 
 COPY start-container /usr/local/bin/start-container
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
