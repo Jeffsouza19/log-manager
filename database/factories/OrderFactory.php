@@ -13,12 +13,13 @@ class OrderFactory extends Factory
 
     public function definition(): array
     {
+        $fakeDate = $this->faker->optional()->dateTimeBetween('-1 month', 'now');
         return [
             'code' => $this->faker->numerify('##########'),
             'address' => $this->faker->address(),
-            'delivered_at' => $this->faker->optional()->dateTimeBetween('-1 month', 'now'),
-            'created_at' => Carbon::now(),
-            'updated_at' => Carbon::now(),
+            'delivered_at' => $fakeDate,
+            'created_at' => $fakeDate ?? Carbon::now(),
+            'updated_at' => $fakeDate ?? Carbon::now(),
 
             'driver_id' => Driver::inRandomOrder()->first()->id ?? Driver::factory(),
         ];

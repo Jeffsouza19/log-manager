@@ -1,6 +1,6 @@
 # Log Manager
 
-Sistema de gerenciamento de entregadores e pedidos, construído com **Laravel 8** e **Tailwind CSS**.
+Sistema de gerenciamento de entregadores e pedidos, construído com **Laravel 8** e **Tailwind CSS**. O sistema possui uma listagem dos motoristas com a totalidade de seus pedidos e das entregas que foram feitas. No modal de pedidos podemos alterar o status da entrega, no modal de entregas podemos visualizar os detalhes da entrega, podendo ser alterado o endereço em qualquer modal, seja de pedidos ou entregas.
 
 ## Pré-requisitos
 
@@ -27,7 +27,7 @@ Sistema de gerenciamento de entregadores e pedidos, construído com **Laravel 8*
 ## 1. Clonar o repositório
 
 ```bash
-git clone <url-do-repositorio> log-manager
+git clone https://github.com/Jeffsouza19/log-manager.git
 cd log-manager
 ```
 
@@ -100,10 +100,10 @@ docker compose up -d
 docker compose exec mysql mysql -u sail -p{sua_senha_aqui} -e "CREATE DATABASE IF NOT EXISTS laravel;"
 
 # Rodar as migrations
-docker exec log-manager-laravel.app-1 php artisan migrate
+docker compose exec laravel.app php artisan migrate
 
 # Popular o banco com dados de exemplo
-docker exec log-manager-laravel.app-1 php artisan db:seed
+docker compose exec laravel.app php artisan db:seed
 ```
 
 ### Opção B — Banco local
@@ -166,13 +166,13 @@ Obs.: Se estiver utilizando o Docker não é necessario rodar o comando `php art
 | `npm run dev`                      | Compila assets em modo desenvolvimento  |
 | `npm run watch`                    | Compila com hot reload (watch)          |
 | `npm run prod`                     | Compila assets para produção            |
-| `docker-compose up -d`             | Sobe os containers Docker               |
-| `docker-compose down`              | Para os containers                      |
+| `docker compose up -d`             | Sobe os containers Docker               |
+| `docker compose down`              | Para os containers                      |
 | `php artisan route:list`           | Lista todas as rotas registradas        |
 
 
 
-#### *Obs.: Se estiver utilizando o Docker, adicione `docker exec log-manager-laravel.app-1` antes dos comandos acima*
+#### *Obs.: Se estiver utilizando o Docker, adicione `docker compose exec laravel.app` antes dos comandos acima*
 
 ## Estrutura do projeto
 
