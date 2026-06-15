@@ -15,5 +15,5 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/drivers/{driver}/orders', [DriverController::class, 'orders'])->name('drivers.orders');
-Route::resource('/drivers', DriverController::class);
+Route::get('/drivers', [DriverController::class, 'index'])->name('drivers.index');
 Route::put('/orders/{order}', [App\Http\Controllers\OrderController::class, 'update'])->name('orders.update');

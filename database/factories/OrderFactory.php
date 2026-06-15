@@ -14,7 +14,7 @@ class OrderFactory extends Factory
     public function definition(): array
     {
         return [
-            'code' => $this->faker->word(),
+            'code' => $this->faker->numerify('##########'),
             'address' => $this->faker->address(),
             'delivered_at' => $this->faker->optional()->dateTimeBetween('-1 month', 'now'),
             'created_at' => Carbon::now(),

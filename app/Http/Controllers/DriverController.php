@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\DriverRequest;
-use App\Http\Resources\DriverResource;
 use App\Models\Driver;
 use App\Services\DriverService;
 
@@ -31,29 +29,5 @@ class DriverController extends Controller
         $orders = $this->driverService->getDriverOrders($driver, $filters);
 
         return view('partials.orders_table', compact('orders', 'driver'));
-    }
-
-    public function create()
-    {
-    }
-
-    public function store(DriverRequest $request)
-    {
-    }
-
-    public function show($id)
-    {
-    }
-
-    public function edit($id)
-    {
-    }
-
-    public function update(DriverRequest $request, $id)
-    {
-    }
-
-    public function destroy($id)
-    {
     }
 }
